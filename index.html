@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>hibi. — つけっぱなし、きちんと。｜サンプルLP</title>
+
+  <!-- Google Fonts: 明朝系（見出し・数字）とゴシック系（本文）を読み込み -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pure: '#FFFFFF',
+            ivory: '#FAF8F4',
+            cream: '#F3EFE8',
+            stone: '#E8E3DA',
+            mist: '#C8C0B4',
+            taupe: '#686054',
+            muted: '#524C43',
+            ink: '#2A2723',
+            gold: {
+              light: '#DFCFAF',
+              DEFAULT: '#B89B67',
+              dark: '#7A6237'
+            }
+          },
+          fontFamily: {
+            mincho: ['"Shippori Mincho"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+            roman: ['"Cormorant Garamond"', '"Shippori Mincho"', 'serif'],
+            sans: ['"Noto Sans JP"', '"Hiragino Kaku Gothic ProN"', '"Yu Gothic"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 基本トーン・可読性調整 */
+    :root {
+      --bg-pure: #FFFFFF;
+      --bg-ivory: #FAF8F4;
+      --bg-cream: #F3EFE8;
+      --line-soft: #E5DFD5;
+      --gold-a: #EFE3C8;
+      --gold-b: #C7AA73;
+      --gold-c: #9D804B;
+      --gold-d: #F6EFE0;
+      --pearl-light: #FFFFFF;
+      --pearl-mid: #F1ECE6;
+      --pearl-warm: #E3D9CE;
+    }
+
+    body {
+      background-color: var(--bg-pure);
+      color: #2A2723;
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-feature-settings: "palt" 1;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* 控えめなスクロール表示アニメーション（JS初期化後のみ初期非表示にする） */
+    html.js-reveal .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.js-reveal .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html.js-reveal .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* --------------------------------------------------
+       CSS抽象ジュエリーアート（外部画像URL不使用）
+       グラデーション・円・線・シャドウのみで質感を表現
+    -------------------------------------------------- */
+
+    /* 共通ステージ（柔らかな自然光の背景） */
+    .art-stage {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 58%),
+        radial-gradient(circle at 80% 82%, rgba(226, 217, 202, 0.42) 0%, rgba(250, 248, 244, 0) 60%),
+        linear-gradient(145deg, #FBF9F6 0%, #F2EDE4 55%, #ECE6DC 100%);
+    }
+
+    /* 斜めの淡い光帯 */
+    .art-stage::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 255, 255, 0.45) 48%,
+        rgba(255, 255, 255, 0.12) 55%,
+        transparent 66%
+      );
+      pointer-events: none;
+    }
+
+    .art-stage:has(> img)::before { display: none; }
+
+    /* 金属光沢のあるドーナツリング共通スタイル */
+    .gold-hoop-ring {
+      border-radius: 9999px;
+      background: conic-gradient(
+        from 215deg,
+        #B3955E 0deg,
+        #EEDFB9 48deg,
+        #FFFDF6 72deg,
+        #C9AC73 125deg,
+        #8E7241 190deg,
+        #DFCAA0 250deg,
+        #FAF3E2 292deg,
+        #B3955E 360deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-w, 11px)), #000 calc(100% - var(--ring-w, 11px) + 0.5px));
+              mask: radial-gradient(farthest-side, transparent calc(100% - var(--ring-w, 11px)), #000 calc(100% - var(--ring-w, 11px) + 0.5px));
+    }
+
+    /* フープの留め具ハイライト（小さな関節ライン） */
+    .hoop-hinge {
+      position: absolute;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #9C804D 0%, #EFE2C6 50%, #9E8250 100%);
+      box-shadow: 0 1px 2px rgba(70, 56, 30, 0.2);
+    }
+
+    /* 淡水パール球体（柔らかな干渉光と丸み） */
+    .pearl-orb {
+      border-radius: 52% 48% 50% 50% / 48% 51% 49% 52%;
+      background:
+        radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FFFFFF 12%, rgba(255, 255, 255, 0) 36%),
+        radial-gradient(circle at 68% 72%, rgba(215, 200, 188, 0.55) 0%, rgba(255, 255, 255, 0) 50%),
+        radial-gradient(circle at 46% 42%, #FAF8F5 0%, #EDE6DF 62%, #D7CCC2 92%, #E8E1D9 100%);
+      box-shadow:
+        inset -2px -4px 8px rgba(135, 118, 102, 0.16),
+        inset 3px 3px 6px rgba(255, 255, 255, 0.9),
+        6px 10px 18px rgba(96, 84, 68, 0.13);
+    }
+
+    /* ヒーロー用フープピアス構成 */
+    .art-hero-hoops {
+      position: relative;
+    }
+
+    .art-hero-hoops .shadow-floor-1 {
+      position: absolute;
+      width: 34%;
+      height: 8%;
+      left: 25%;
+      bottom: 18%;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(108, 94, 70, 0.22) 0%, rgba(108, 94, 70, 0) 72%);
+      filter: blur(4px);
+      transform: rotate(-4deg);
+    }
+
+    .art-hero-hoops .shadow-floor-2 {
+      position: absolute;
+      width: 28%;
+      height: 7%;
+      left: 46%;
+      bottom: 24%;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(108, 94, 70, 0.18) 0%, rgba(108, 94, 70, 0) 72%);
+      filter: blur(4px);
+      transform: rotate(6deg);
+    }
+
+    .art-hero-hoops .hoop-front {
+      --ring-w: 7px;
+      position: absolute;
+      width: 44%;
+      aspect-ratio: 1 / 1;
+      left: 20%;
+      top: 26%;
+      transform: rotate(-10deg);
+      filter: drop-shadow(8px 12px 14px rgba(102, 84, 54, 0.16));
+    }
+
+    .art-hero-hoops .hoop-back {
+      --ring-w: 6px;
+      position: absolute;
+      width: 38%;
+      aspect-ratio: 1 / 1;
+      left: 44%;
+      top: 21%;
+      transform: rotate(16deg) scaleX(0.76);
+      filter: drop-shadow(10px 14px 16px rgba(102, 84, 54, 0.12));
+    }
+
+    @media (min-width: 640px) {
+      .art-hero-hoops .hoop-front { --ring-w: 13px; }
+      .art-hero-hoops .hoop-back { --ring-w: 11px; }
+    }
+
+    /* 細い12mmサイズガイド線（ヒーロー / フープカード） */
+    .size-guide {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #585046;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+    }
+
+    .size-guide-line {
+      height: 1px;
+      background-color: rgba(88, 80, 70, 0.55);
+      position: relative;
+    }
+
+    .size-guide-line::before,
+    .size-guide-line::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      width: 1px;
+      height: 7px;
+      background-color: rgba(88, 80, 70, 0.55);
+    }
+
+    .size-guide-line::before { left: 0; }
+    .size-guide-line::after { right: 0; }
+
+    /* カード用：フープピアス小 */
+    .art-card-hoop .hoop-a {
+      --ring-w: 10px;
+      position: absolute;
+      width: 38%;
+      aspect-ratio: 1 / 1;
+      left: 24%;
+      top: 29%;
+      transform: rotate(-8deg);
+      filter: drop-shadow(5px 9px 10px rgba(102, 84, 54, 0.15));
+    }
+
+    .art-card-hoop .hoop-b {
+      --ring-w: 9px;
+      position: absolute;
+      width: 33%;
+      aspect-ratio: 1 / 1;
+      left: 47%;
+      top: 24%;
+      transform: rotate(18deg) scaleX(0.75);
+      filter: drop-shadow(6px 10px 12px rgba(102, 84, 54, 0.11));
+    }
+
+    /* カード用：ひと粒淡水パールピアス */
+    .art-card-pearl-pierce .post-stem {
+      position: absolute;
+      height: 1.5px;
+      background: linear-gradient(90deg, #B59965, #EFE3C7, #9E824F);
+      transform-origin: left center;
+      border-radius: 2px;
+      opacity: 0.85;
+    }
+
+    .art-card-pearl-pierce .cup-cap {
+      position: absolute;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #F4E8CE 0%, #B89B67 60%, #8E7241 100%);
+      box-shadow: 0 2px 4px rgba(100, 82, 50, 0.2);
+    }
+
+    /* カード用：小粒淡水パールネックレス */
+    .art-card-necklace .chain-arc {
+      position: absolute;
+      width: 82%;
+      height: 76%;
+      left: 9%;
+      top: -12%;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-bottom-color: #C3A66F;
+      border-left-color: rgba(195, 166, 111, 0.55);
+      border-right-color: rgba(195, 166, 111, 0.55);
+      filter: drop-shadow(0 6px 8px rgba(108, 90, 56, 0.16));
+    }
+
+    .art-card-necklace .chain-arc-inner {
+      position: absolute;
+      width: 82%;
+      height: 76%;
+      left: 9%;
+      top: -12%;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      border-bottom-color: rgba(255, 248, 228, 0.85);
+      transform: translateY(-0.5px);
+      pointer-events: none;
+    }
+
+    /* カード用：セット（台紙レイヤー＋フープ＋パール曲線） */
+    .art-card-set .paper-card {
+      position: absolute;
+      inset: 14% 16%;
+      background: linear-gradient(160deg, #FFFFFF 0%, #F7F4EE 100%);
+      border: 1px solid rgba(208, 198, 182, 0.6);
+      box-shadow: 0 12px 26px rgba(96, 84, 68, 0.08);
+    }
+
+    .art-card-set .set-hoop {
+      --ring-w: 6px;
+      position: absolute;
+      width: 24%;
+      aspect-ratio: 1 / 1;
+      filter: drop-shadow(3px 5px 7px rgba(102, 84, 54, 0.14));
+    }
+
+    .art-card-set .set-chain {
+      position: absolute;
+      width: 72%;
+      height: 54%;
+      left: 14%;
+      top: 12%;
+      border-radius: 50%;
+      border: 1.2px solid transparent;
+      border-bottom-color: #C3A66F;
+      border-left-color: rgba(195, 166, 111, 0.4);
+      border-right-color: rgba(195, 166, 111, 0.4);
+    }
+
+    /* ボタンの上品なホバー表現 */
+    .btn-primary {
+      background-color: #2A2723;
+      color: #FFFFFF;
+      transition: background-color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #3E3933;
+      box-shadow: 0 8px 20px rgba(42, 39, 35, 0.12);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-outline {
+      border: 1px solid #C8BFA9;
+      color: #2A2723;
+      background-color: rgba(255, 255, 255, 0.75);
+      transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: #2A2723;
+      background-color: #FFFFFF;
+    }
+
+    /* アコーディオン開閉アニメーション */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item[data-open="true"] .faq-body {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-body > div {
+      overflow: hidden;
+    }
+
+    .faq-icon-v {
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-icon-v {
+      transform: rotate(90deg);
+      opacity: 0;
+    }
+
+    /* ドロワー／オーバーレイ */
+    .drawer-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      transform: translateY(100%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.4s;
+    }
+
+    .drawer-panel.is-open {
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+
+    @media (min-width: 768px) {
+      .drawer-panel {
+        transform: translateX(100%);
+      }
+
+      .drawer-panel.is-open {
+        transform: translateX(0);
+      }
+    }
+
+    /* セーフエリア対応（スマホ下部固定バー・フッター下部余白） */
+    .safe-bottom-bar {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
+    .footer-safe-bottom {
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 768px) {
+      .footer-safe-bottom {
+        padding-bottom: 4rem;
+      }
+    }
+
+    /* ラジオカード選択時 */
+    .selector-card {
+      border: 1px solid #E5DFD5;
+      background-color: #FFFFFF;
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .selector-card[data-selected="true"] {
+      border-color: #B89B67;
+      background-color: #FFFEFC;
+      box-shadow: 0 6px 20px rgba(184, 155, 103, 0.12);
+    }
+
+    .selector-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      border: 1px solid #C8C1B4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.25s ease;
+    }
+
+    .selector-card[data-selected="true"] .selector-dot {
+      border-color: #B89B67;
+    }
+
+    .selector-card[data-selected="true"] .selector-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #B89B67;
+    }
+  </style>
+</head>
+
+<body class="bg-pure text-ink antialiased selection:bg-cream selection:text-ink">
+
+  <!-- 1. ヘッダー -->
+  <header class="sticky top-0 z-40 w-full border-b border-stone/70 bg-pure/90 backdrop-blur-md">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-8">
+      <!-- ショップ名 -->
+      <a href="#top" class="flex items-baseline gap-2.5 text-ink focus:outline-none">
+        <span class="font-roman text-2xl tracking-[0.12em] sm:text-3xl">hibi.</span>
+        <span class="hidden text-[10px] tracking-[0.18em] text-taupe sm:inline">DAILY BASIC</span>
+      </a>
+
+      <!-- ナビ（PCのみ控えめに表示） -->
+      <nav aria-label="ページ内ナビゲーション" class="hidden items-center gap-8 text-xs tracking-[0.12em] text-muted md:flex">
+        <a href="#features" class="transition-colors hover:text-ink">特徴</a>
+        <a href="#lineup" class="transition-colors hover:text-ink">ラインナップ</a>
+        <a href="#materials" class="transition-colors hover:text-ink">素材の話</a>
+        <a href="#faq" class="transition-colors hover:text-ink">よくある質問</a>
+      </nav>
+
+      <!-- ヘッダー購入ボタン -->
+      <button type="button"
+              data-scroll-purchase
+              class="btn-outline inline-flex items-center justify-center rounded-full px-5 py-2.5 text-xs tracking-[0.12em] sm:px-6 sm:text-[13px]">
+        購入する
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="pb-24 md:pb-0">
+
+    <!-- 2. ファーストビュー -->
+    <section class="relative overflow-hidden bg-pure pt-4 pb-12 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28">
+      <!-- ごく淡い生成りの装飾パネル（PC右側背景） -->
+      <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[44%] bg-ivory/75 lg:block" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid items-center gap-3.5 sm:gap-8 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-x-14 lg:gap-y-0">
+
+          <!-- 見出し・短い説明（スマホ：1番目 / PC：左上） -->
+          <div class="order-1 lg:col-span-6 lg:row-start-1 lg:self-end">
+            <p class="mb-2 text-[11px] tracking-[0.22em] text-gold-dark sm:mb-5">
+              DAILY BASIC ACCESSORY
+            </p>
+
+            <h1 class="font-mincho text-[2rem] font-normal leading-[1.28] tracking-[0.06em] text-ink sm:text-[2.9rem] sm:leading-[1.35] lg:text-[3.35rem]">
+              つけっぱなし、<br>
+              きちんと。
+            </h1>
+
+            <p class="mt-2.5 text-[13px] leading-[1.75] tracking-[0.03em] text-muted sm:mt-6 sm:text-[15px] sm:leading-[1.95]">
+              着替えや洗顔のたびに外す手間を減らしたい。<br>
+              毎日使える、静かで上品なベーシックを揃えました。
+            </p>
+          </div>
+
+          <!-- ビジュアル（スマホ：2番目・高さを抑えて1画面に収める / PC：右側2行通し） -->
+          <div class="order-2 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
+            <div class="art-stage relative mx-auto flex h-[132px] w-full max-w-md items-center justify-center rounded-2xl border border-stone/60 sm:h-auto sm:aspect-[5/4] lg:aspect-[4/4.2] lg:max-w-none">
+              <img src="images/hoop.webp" alt="毎日のフープピアス 小（12mm）" class="aspect-[4/3] h-full w-full rounded-2xl object-cover sm:absolute sm:inset-0 sm:aspect-auto">
+              <!-- 控えめな12mmサイズガイド -->
+              <div class="size-guide bottom-2.5 left-4 sm:bottom-7 sm:left-8">
+                <span class="size-guide-line w-8 sm:w-12"></span>
+                <span class="font-roman text-[11px] tracking-[0.16em]">12mm</span>
+              </div>
+              <div class="absolute right-4 top-2.5 text-[10px] tracking-[0.18em] text-taupe sm:right-7 sm:top-6">
+                316L / GOLD COLOR
+              </div>
+            </div>
+          </div>
+
+          <!-- 代表商品・価格・購入導線（スマホ：3番目 / PC：左下） -->
+          <div class="order-3 lg:col-span-6 lg:row-start-2 lg:mt-8 lg:self-start">
+            <div class="rounded-2xl border border-stone bg-ivory/80 p-4 sm:p-7">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-stone pb-3 sm:pb-4">
+                <div>
+                  <span class="block text-[10px] tracking-[0.18em] text-taupe">SIGNATURE ITEM</span>
+                  <p class="mt-0.5 font-mincho text-[16px] tracking-[0.04em] text-ink sm:mt-1 sm:text-lg">
+                    毎日のフープピアス 小
+                  </p>
+                </div>
+                <p class="text-right">
+                  <span class="font-roman text-[26px] font-medium leading-none tracking-[0.04em] text-ink sm:text-[32px]">3,480</span>
+                  <span class="ml-0.5 text-xs text-ink">円</span>
+                  <span class="ml-1 text-[11px] text-taupe">（税込）</span>
+                </p>
+              </div>
+
+              <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted sm:mt-4 sm:gap-x-4 sm:gap-y-1">
+                <span>外径 12mm / 片耳 約1.2g</span>
+                <span class="text-mist">|</span>
+                <span>部品別素材を全表記</span>
+                <span class="text-mist">|</span>
+                <span>中国製・国内検品</span>
+              </div>
+              <p class="mt-1 text-[10.5px] tracking-[0.04em] text-taupe">※仕様はサンプル表示です</p>
+
+              <div class="mt-3 flex flex-col gap-2 sm:mt-5 sm:flex-row sm:items-center sm:gap-3">
+                <button type="button"
+                        data-open-drawer="hoop-s"
+                        class="btn-primary inline-flex w-full items-center justify-center rounded-full px-8 py-3.5 text-[13px] tracking-[0.14em] sm:w-auto sm:min-w-[220px] sm:py-4">
+                  この商品を購入する
+                </button>
+                <a href="#lineup"
+                   class="inline-flex items-center justify-center py-1 text-xs tracking-[0.12em] text-muted underline decoration-taupe/60 underline-offset-4 transition-colors hover:text-ink sm:ml-2 sm:py-2">
+                  他の3点を見る
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 悩み・共感 -->
+    <section class="border-t border-stone/60 bg-pure py-20 sm:py-28 lg:py-32">
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <div class="reveal text-center">
+          <p class="font-roman text-xs tracking-[0.26em] text-gold-dark">THOUGHTS</p>
+          <h2 class="mt-3 font-mincho text-2xl font-normal tracking-[0.08em] text-ink sm:text-[1.9rem]">
+            こんな小さなお悩みに。
+          </h2>
+        </div>
+
+        <div class="mt-14 grid gap-10 md:mt-20 md:grid-cols-3 md:gap-12">
+          <article class="reveal reveal-delay-1 border-t border-stone pt-6">
+            <span class="font-roman text-sm tracking-[0.2em] text-gold-dark">01</span>
+            <h3 class="mt-4 font-mincho text-[19px] leading-[1.6] tracking-[0.04em] text-ink">
+              朝、アクセサリーを<br class="hidden md:inline">選ぶ時間がない
+            </h3>
+            <p class="mt-4 text-[13px] leading-[1.95] text-muted">
+              服を迷うほどでもない日に、そのまま出かけられる定番があれば少し楽になります。
+            </p>
+          </article>
+
+          <article class="reveal reveal-delay-2 border-t border-stone pt-6">
+            <span class="font-roman text-sm tracking-[0.2em] text-gold-dark">02</span>
+            <h3 class="mt-4 font-mincho text-[19px] leading-[1.6] tracking-[0.04em] text-ink">
+              安いものは<br class="hidden md:inline">すぐ変色する
+            </h3>
+            <p class="mt-4 text-[13px] leading-[1.95] text-muted">
+              気がつけばくすんで出番が終わる。だからこそ、使われている素材をきちんと知りたい。
+            </p>
+          </article>
+
+          <article class="reveal reveal-delay-3 border-t border-stone pt-6">
+            <span class="font-roman text-sm tracking-[0.2em] text-gold-dark">03</span>
+            <h3 class="mt-4 font-mincho text-[19px] leading-[1.6] tracking-[0.04em] text-ink">
+              サイズ感が分からず<br class="hidden md:inline">失敗した
+            </h3>
+            <p class="mt-4 text-[13px] leading-[1.95] text-muted">
+              届いてみたら想像より大きすぎた、重たかった。そんなズレを減らす表記にしています。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 特徴3点（番号付き） -->
+    <section id="features" class="bg-ivory py-24 sm:py-32 lg:py-36">
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <div class="reveal text-center">
+          <p class="font-roman text-xs tracking-[0.26em] text-gold-dark">THREE STANDARDS</p>
+          <h2 class="mt-3 font-mincho text-2xl font-normal tracking-[0.08em] text-ink sm:text-[1.9rem]">
+            hibi. の、3つの約束。
+          </h2>
+        </div>
+
+        <div class="mt-16 space-y-16 sm:mt-24 sm:space-y-24">
+
+          <!-- 01 素材を全部書く -->
+          <div class="reveal grid items-center gap-8 border-b border-stone pb-14 md:grid-cols-12 md:gap-12 md:pb-20">
+            <div class="md:col-span-2">
+              <span class="font-roman text-5xl font-normal tracking-[0.06em] text-gold sm:text-6xl">01</span>
+            </div>
+            <div class="md:col-span-5">
+              <h3 class="font-mincho text-2xl font-normal tracking-[0.06em] text-ink">
+                素材を全部書く
+              </h3>
+              <p class="mt-4 text-[14px] leading-[1.95] text-muted">
+                本体・ポスト・金具まで、部品別に素材を表示しています。表面のカラー加工についても省略せず記します。
+              </p>
+            </div>
+            <div class="md:col-span-5">
+              <div class="rounded-2xl border border-stone bg-pure p-6">
+                <p class="text-[10.5px] tracking-[0.14em] text-taupe">表記例：毎日のフープピアス 小（仕様はサンプル表示です）</p>
+                <dl class="mt-4 space-y-3 text-[13px]">
+                  <div class="flex justify-between gap-4 border-b border-stone/70 pb-2.5">
+                    <dt class="text-taupe">本体</dt>
+                    <dd class="text-right text-ink">316Lステンレス</dd>
+                  </div>
+                  <div class="flex justify-between gap-4 border-b border-stone/70 pb-2.5">
+                    <dt class="text-taupe">ポスト</dt>
+                    <dd class="text-right text-ink">316Lステンレス</dd>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <dt class="text-taupe">金具・加工</dt>
+                    <dd class="text-right text-ink">中折れ式 / PVDゴールドカラー</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 サイズと重さを明記 -->
+          <div class="reveal grid items-center gap-8 border-b border-stone pb-14 md:grid-cols-12 md:gap-12 md:pb-20">
+            <div class="md:col-span-2">
+              <span class="font-roman text-5xl font-normal tracking-[0.06em] text-gold sm:text-6xl">02</span>
+            </div>
+            <div class="md:col-span-5">
+              <h3 class="font-mincho text-2xl font-normal tracking-[0.06em] text-ink">
+                サイズと重さを明記
+              </h3>
+              <p class="mt-4 text-[14px] leading-[1.95] text-muted">
+                全商品に実寸（mm・cm）と片耳の重さ（g）を表示します。耳たぶへの負担や、普段着との距離感をつかみやすくしています。
+              </p>
+            </div>
+            <div class="md:col-span-5">
+              <div class="flex items-center justify-around rounded-2xl border border-stone bg-pure p-6">
+                <div class="flex flex-col items-center gap-3">
+                  <div class="relative flex h-16 w-16 items-center justify-center rounded-full border border-dashed border-gold/60">
+                    <span class="gold-hoop-ring h-12 w-12" style="--ring-w: 4px;"></span>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-[10px] tracking-[0.16em] text-taupe">外径サイズ</p>
+                    <p class="font-roman text-xl text-ink">12 <span class="text-xs">mm</span></p>
+                  </div>
+                </div>
+                <div class="h-16 w-px bg-stone"></div>
+                <div class="flex flex-col items-center gap-3">
+                  <div class="flex h-16 w-16 items-center justify-center rounded-full bg-ivory">
+                    <span class="font-roman text-2xl text-gold-dark">g</span>
+                  </div>
+                  <div class="text-center">
+                    <p class="text-[10px] tracking-[0.16em] text-taupe">片耳の重さ</p>
+                    <p class="font-roman text-xl text-ink">約 1.2 <span class="text-xs">g</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 国内で検品して発送 -->
+          <div class="reveal grid items-center gap-8 md:grid-cols-12 md:gap-12">
+            <div class="md:col-span-2">
+              <span class="font-roman text-5xl font-normal tracking-[0.06em] text-gold sm:text-6xl">03</span>
+            </div>
+            <div class="md:col-span-5">
+              <h3 class="font-mincho text-2xl font-normal tracking-[0.06em] text-ink">
+                国内で検品して発送
+              </h3>
+              <p class="mt-4 text-[14px] leading-[1.95] text-muted">
+                中国製の商品を日本国内で全点検品し、金具の開閉や傷を確かめたうえで梱包・発送しています（2〜3営業日以内）。
+              </p>
+            </div>
+            <div class="md:col-span-5">
+              <div class="rounded-2xl border border-stone bg-pure p-6">
+                <div class="grid grid-cols-3 items-center gap-2 text-center">
+                  <div>
+                    <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-cream font-roman text-sm text-ink">I</div>
+                    <p class="mt-2.5 text-[11px] leading-snug text-muted">全点を<br>目視検品</p>
+                  </div>
+                  <div class="relative">
+                    <span class="absolute -left-3 top-5 h-px w-6 bg-stone" aria-hidden="true"></span>
+                    <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-cream font-roman text-sm text-ink">II</div>
+                    <p class="mt-2.5 text-[11px] leading-snug text-muted">丁寧に<br>緩衝梱包</p>
+                    <span class="absolute -right-3 top-5 h-px w-6 bg-stone" aria-hidden="true"></span>
+                  </div>
+                  <div>
+                    <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-cream font-roman text-sm text-ink">III</div>
+                    <p class="mt-2.5 text-[11px] leading-snug text-muted">2〜3日で<br>発送</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ラインナップ（カード4点、価格付き） -->
+    <section id="lineup" class="bg-pure py-24 sm:py-32 lg:py-36">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="reveal text-center">
+          <p class="font-roman text-xs tracking-[0.26em] text-gold-dark">LINEUP</p>
+          <h2 class="mt-3 font-mincho text-2xl font-normal tracking-[0.08em] text-ink sm:text-[1.9rem]">
+            選べる、4つの基本。
+          </h2>
+          <p class="mt-4 text-[13px] leading-[1.8] tracking-[0.04em] text-muted">
+            価格はすべて税込表示です。サイズ・重さ・素材・加工等の仕様はサンプル表示です。
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-8 sm:mt-20 md:grid-cols-2 md:gap-10 lg:gap-12">
+
+          <!-- 商品1：毎日のフープピアス 小（12mm） -->
+          <article class="reveal reveal-delay-1 group flex flex-col rounded-2xl border border-stone/80 bg-pure p-5 transition-shadow duration-300 hover:shadow-[0_14px_36px_rgba(86,74,56,0.06)] sm:p-7">
+            <div class="art-stage art-card-hoop relative aspect-[4/3] w-full rounded-xl">
+              <img src="images/hoop.webp" alt="毎日のフープピアス 小（12mm）" class="h-full w-full rounded-[inherit] object-cover" loading="lazy">
+            </div>
+
+            <div class="mt-6 flex flex-1 flex-col">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[10px] tracking-[0.18em] text-gold-dark">PIERCE / BASIC</span>
+                  <h3 class="mt-1.5 font-mincho text-lg tracking-[0.04em] text-ink sm:text-[1.25rem]">
+                    毎日のフープピアス 小（12mm）
+                  </h3>
+                </div>
+                <p class="shrink-0 text-right">
+                  <span class="font-roman text-2xl font-medium text-ink">3,480</span><span class="ml-0.5 text-xs">円</span>
+                  <span class="block text-[10px] text-taupe">税込</span>
+                </p>
+              </div>
+
+              <dl class="mt-5 space-y-2 border-t border-stone/70 pt-4 text-[12px] leading-relaxed text-muted">
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">サイズ / 重さ</dt>
+                  <dd class="text-right text-ink">外径 12mm・幅 2mm / 片耳 約1.2g</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">素材</dt>
+                  <dd class="text-right text-ink">本体・ポスト・金具：316Lステンレス</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">表面</dt>
+                  <dd class="text-right">PVDゴールドカラー加工</dd>
+                </div>
+              </dl>
+              <p class="mt-2.5 text-[10.5px] tracking-[0.04em] text-taupe">※仕様はサンプル表示です</p>
+
+              <div class="mt-6 pt-2">
+                <button type="button"
+                        data-select-product="hoop-s"
+                        class="btn-outline w-full rounded-full py-3.5 text-xs tracking-[0.14em]">
+                  この商品を選ぶ
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 商品2：ひと粒淡水パールピアス -->
+          <article class="reveal reveal-delay-2 group flex flex-col rounded-2xl border border-stone/80 bg-pure p-5 transition-shadow duration-300 hover:shadow-[0_14px_36px_rgba(86,74,56,0.06)] sm:p-7">
+            <div class="art-stage art-card-pearl-pierce relative aspect-[4/3] w-full rounded-xl">
+              <img src="images/pearl-pierce.webp" alt="ひと粒淡水パールピアス" class="h-full w-full rounded-[inherit] object-cover" loading="lazy">
+            </div>
+
+            <div class="mt-6 flex flex-1 flex-col">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[10px] tracking-[0.18em] text-gold-dark">PIERCE / PEARL</span>
+                  <h3 class="mt-1.5 font-mincho text-lg tracking-[0.04em] text-ink sm:text-[1.25rem]">
+                    ひと粒淡水パールピアス
+                  </h3>
+                </div>
+                <p class="shrink-0 text-right">
+                  <span class="font-roman text-2xl font-medium text-ink">3,980</span><span class="ml-0.5 text-xs">円</span>
+                  <span class="block text-[10px] text-taupe">税込</span>
+                </p>
+              </div>
+
+              <dl class="mt-5 space-y-2 border-t border-stone/70 pt-4 text-[12px] leading-relaxed text-muted">
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">サイズ / 重さ</dt>
+                  <dd class="text-right text-ink">珠 約6〜6.5mm / 片耳 約0.9g</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">素材</dt>
+                  <dd class="text-right text-ink">珠：淡水パール / ポスト・皿座：316Lステンレス</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">キャッチ</dt>
+                  <dd class="text-right">316Lステンレス（シリコン内蔵型）</dd>
+                </div>
+              </dl>
+              <p class="mt-2.5 text-[10.5px] tracking-[0.04em] text-taupe">※仕様はサンプル表示です</p>
+
+              <div class="mt-6 pt-2">
+                <button type="button"
+                        data-select-product="pearl-pierce"
+                        class="btn-outline w-full rounded-full py-3.5 text-xs tracking-[0.14em]">
+                  この商品を選ぶ
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 商品3：小粒淡水パールネックレス -->
+          <article class="reveal reveal-delay-1 group flex flex-col rounded-2xl border border-stone/80 bg-pure p-5 transition-shadow duration-300 hover:shadow-[0_14px_36px_rgba(86,74,56,0.06)] sm:p-7">
+            <div class="art-stage art-card-necklace relative aspect-[4/3] w-full rounded-xl">
+              <img src="images/pearl-necklace.webp" alt="小粒淡水パールネックレス" class="h-full w-full rounded-[inherit] object-cover" loading="lazy">
+            </div>
+
+            <div class="mt-6 flex flex-1 flex-col">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[10px] tracking-[0.18em] text-gold-dark">NECKLACE / PEARL</span>
+                  <h3 class="mt-1.5 font-mincho text-lg tracking-[0.04em] text-ink sm:text-[1.25rem]">
+                    小粒淡水パールネックレス
+                  </h3>
+                </div>
+                <p class="shrink-0 text-right">
+                  <span class="font-roman text-2xl font-medium text-ink">5,980</span><span class="ml-0.5 text-xs">円</span>
+                  <span class="block text-[10px] text-taupe">税込</span>
+                </p>
+              </div>
+
+              <dl class="mt-5 space-y-2 border-t border-stone/70 pt-4 text-[12px] leading-relaxed text-muted">
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">サイズ / 重さ</dt>
+                  <dd class="text-right text-ink">40cm＋調整5cm・珠 約3.5〜4mm / 約6.8g</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">素材</dt>
+                  <dd class="text-right text-ink">珠：淡水パール / 留め具・鎖：316Lステンレス</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">表面</dt>
+                  <dd class="text-right">金具部 PVDゴールドカラー加工</dd>
+                </div>
+              </dl>
+              <p class="mt-2.5 text-[10.5px] tracking-[0.04em] text-taupe">※仕様はサンプル表示です</p>
+
+              <div class="mt-6 pt-2">
+                <button type="button"
+                        data-select-product="pearl-necklace"
+                        class="btn-outline w-full rounded-full py-3.5 text-xs tracking-[0.14em]">
+                  この商品を選ぶ
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 商品4：ピアス＋ネックレス セット -->
+          <article class="reveal reveal-delay-2 group flex flex-col rounded-2xl border border-gold/45 bg-ivory/45 p-5 transition-shadow duration-300 hover:shadow-[0_14px_36px_rgba(86,74,56,0.08)] sm:p-7">
+            <div class="art-stage art-card-set relative aspect-[4/3] w-full rounded-xl">
+              <img src="images/set.webp" alt="毎日のフープピアス 小と小粒淡水パールネックレスのセット" class="h-full w-full rounded-[inherit] object-cover" loading="lazy">
+            </div>
+
+            <div class="mt-6 flex flex-1 flex-col">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[10px] tracking-[0.18em] text-gold-dark">DAILY SET</span>
+                  <h3 class="mt-1.5 font-mincho text-lg tracking-[0.04em] text-ink sm:text-[1.25rem]">
+                    ピアス＋ネックレス セット
+                  </h3>
+                </div>
+                <p class="shrink-0 text-right">
+                  <span class="font-roman text-2xl font-medium text-ink">6,980</span><span class="ml-0.5 text-xs">円</span>
+                  <span class="block text-[10px] text-taupe">税込</span>
+                </p>
+              </div>
+
+              <dl class="mt-5 space-y-2 border-t border-stone/70 pt-4 text-[12px] leading-relaxed text-muted">
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">セット内容</dt>
+                  <dd class="text-right text-ink">毎日のフープピアス 小 ＋ 小粒パールネックレス</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">参考比較</dt>
+                  <dd class="text-right">単品合計 9,460円（税込）より 2,480円お得</dd>
+                </div>
+                <div class="flex justify-between gap-3">
+                  <dt class="shrink-0 text-taupe">サイズ・素材</dt>
+                  <dd class="text-right">各単品表記に準拠</dd>
+                </div>
+              </dl>
+              <p class="mt-2.5 text-[10.5px] tracking-[0.04em] text-taupe">※仕様はサンプル表示です</p>
+
+              <div class="mt-6 pt-2">
+                <button type="button"
+                        data-select-product="daily-set"
+                        class="btn-primary w-full rounded-full py-3.5 text-xs tracking-[0.14em]">
+                  このセットを選ぶ
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 素材の話 -->
+    <section id="materials" class="bg-ivory py-24 sm:py-32">
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <div class="reveal text-center">
+          <p class="font-roman text-xs tracking-[0.26em] text-gold-dark">MATERIALS</p>
+          <h2 class="mt-3 font-mincho text-2xl font-normal tracking-[0.08em] text-ink sm:text-[1.9rem]">
+            素材について。
+          </h2>
+          <p class="mt-4 text-[13px] leading-[1.9] text-muted">
+            誇張や言い切りはせず、性質とお手入れの目安をそのままお伝えします。
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-8 md:mt-16 md:grid-cols-2 md:gap-10">
+          <!-- 316Lステンレス -->
+          <div class="reveal reveal-delay-1 rounded-2xl border border-stone bg-pure p-7 sm:p-9">
+            <div class="flex items-center gap-4">
+              <span class="gold-hoop-ring h-11 w-11 shrink-0" style="--ring-w: 6px;" aria-hidden="true"></span>
+              <div>
+                <p class="text-[10px] tracking-[0.18em] text-taupe">METAL</p>
+                <h3 class="font-mincho text-xl tracking-[0.05em] text-ink">316Lステンレス</h3>
+              </div>
+            </div>
+            <p class="mt-6 text-[13.5px] leading-[2] text-muted">
+              医療用器具などにも用いられることのあるステンレス素材です。日常の水分や汗に対して比較的さびにくい性質を持ちますが、塩分・化粧品・温泉成分などが付着したままになると、表面の艶や色味が変化することがあります。
+            </p>
+            <p class="mt-4 text-[12px] leading-[1.85] text-taupe">
+              ※使用後はやわらかい乾いた布で軽く拭き、風通しのよい場所で保管してください。
+            </p>
+          </div>
+
+          <!-- 淡水パール -->
+          <div class="reveal reveal-delay-2 rounded-2xl border border-stone bg-pure p-7 sm:p-9">
+            <div class="flex items-center gap-4">
+              <span class="pearl-orb h-11 w-11 shrink-0" aria-hidden="true"></span>
+              <div>
+                <p class="text-[10px] tracking-[0.18em] text-taupe">NATURAL STONE</p>
+                <h3 class="font-mincho text-xl tracking-[0.05em] text-ink">淡水パール</h3>
+              </div>
+            </div>
+            <p class="mt-6 text-[13.5px] leading-[2] text-muted">
+              川や湖などの淡水で育まれた天然の真珠です。一粒ずつ形や大きさ、わずかなえくぼ・色味に個体差があります。表面は繊細なため、香水や整髪料、強い衝撃や長時間の水濡れを避けてお取り扱いください。
+            </p>
+            <p class="mt-4 text-[12px] leading-[1.85] text-taupe">
+              ※天然由来のため、写真やイメージ図と若干の表情の違いが生じます。
+            </p>
+          </div>
+        </div>
+
+        <!-- 誠実な注意書き（アレルギー断言回避・原産/製造明示） -->
+        <div class="reveal mt-8 rounded-2xl border border-stone/90 bg-cream/60 p-6 sm:mt-10 sm:p-8">
+          <h3 class="text-[12px] font-medium tracking-[0.12em] text-ink">
+            お肌への適合・品質に関するご注意
+          </h3>
+          <ul class="mt-4 space-y-2.5 text-[12.5px] leading-[1.9] text-muted">
+            <li>・皮膚の感受性や金属アレルギーの有無には個人差があります。すべての商品において反応が起きないことを保証するものではありません。各商品に記載の部品別素材をご確認のうえお選びいただき、異常を感じた場合は直ちにご使用をお控えください。</li>
+            <li>・表面のゴールドカラー加工（PVD加工等）は永久的なものではなく、摩擦やご使用環境により徐々に薄くなったり色味が変化したりする場合があります。</li>
+            <li>・製造・検品について：中国製の商品を日本国内で全点検品し、梱包・発送しています。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. よくある質問3点 -->
+    <section id="faq" class="bg-pure py-24 sm:py-32">
+      <div class="mx-auto max-w-3xl px-5 sm:px-8">
+        <div class="reveal text-center">
+          <p class="font-roman text-xs tracking-[0.26em] text-gold-dark">FAQ</p>
+          <h2 class="mt-3 font-mincho text-2xl font-normal tracking-[0.08em] text-ink sm:text-[1.9rem]">
+            よくある質問。
+          </h2>
+        </div>
+
+        <div class="reveal mt-14 divide-y divide-stone border-y border-stone sm:mt-16">
+
+          <!-- Q1 返品について -->
+          <div class="faq-item" data-open="true">
+            <button type="button"
+                    class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left sm:py-7"
+                    aria-expanded="true"
+                    aria-controls="faq-panel-1">
+              <span class="font-mincho text-[16px] tracking-[0.04em] text-ink sm:text-[17px]">
+                返品や交換はできますか？
+              </span>
+              <span class="relative flex h-5 w-5 shrink-0 items-center justify-center text-taupe" aria-hidden="true">
+                <span class="h-px w-3.5 bg-current"></span>
+                <span class="faq-icon-v absolute h-3.5 w-px bg-current"></span>
+              </span>
+            </button>
+            <div id="faq-panel-1" class="faq-body">
+              <div>
+                <p class="pb-7 text-[13.5px] leading-[1.95] text-muted">
+                  ピアスは肌に直接触れる衛生商品のため、イメージ違い・サイズ違いなどお客様都合による返品・交換はお受けしておりません。お届け時の初期不良やご注文と異なる商品が届いた場合に限り、到着後7日以内にご連絡いただければ交換にて対応いたします。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q2 発送日数 -->
+          <div class="faq-item" data-open="false">
+            <button type="button"
+                    class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left sm:py-7"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-2">
+              <span class="font-mincho text-[16px] tracking-[0.04em] text-ink sm:text-[17px]">
+                注文してから何日くらいで届きますか？
+              </span>
+              <span class="relative flex h-5 w-5 shrink-0 items-center justify-center text-taupe" aria-hidden="true">
+                <span class="h-px w-3.5 bg-current"></span>
+                <span class="faq-icon-v absolute h-3.5 w-px bg-current"></span>
+              </span>
+            </button>
+            <div id="faq-panel-2" class="faq-body">
+              <div>
+                <p class="pb-7 text-[13.5px] leading-[1.95] text-muted">
+                  ご注文確認後、国内拠点にて一点ずつ検品を行い、通常2〜3営業日以内に発送いたします。土日祝日は発送業務をお休みしております。お届け日数は地域により発送から1〜3日程度が目安です。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q3 素材表示の見方 -->
+          <div class="faq-item" data-open="false">
+            <button type="button"
+                    class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left sm:py-7"
+                    aria-expanded="false"
+                    aria-controls="faq-panel-3">
+              <span class="font-mincho text-[16px] tracking-[0.04em] text-ink sm:text-[17px]">
+                素材表示はどのように見ればよいですか？
+              </span>
+              <span class="relative flex h-5 w-5 shrink-0 items-center justify-center text-taupe" aria-hidden="true">
+                <span class="h-px w-3.5 bg-current"></span>
+                <span class="faq-icon-v absolute h-3.5 w-px bg-current"></span>
+              </span>
+            </button>
+            <div id="faq-panel-3" class="faq-body">
+              <div>
+                <p class="pb-7 text-[13.5px] leading-[1.95] text-muted">
+                  アクセサリーは部品ごとに素材が異なることが多いため、「本体」「ポスト（耳を通す軸）」「留め具・金具」「珠」に分けて記載しています。ゴールドカラーの商品は表面加工（PVD加工等）の記載も合わせてご覧ください。
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 最後の購入セクション（単品コスメLPのような明快な選択・購買ブロック） -->
+    <section id="purchase" class="border-t border-stone/60 bg-ivory py-24 sm:py-32">
+      <div class="mx-auto max-w-4xl px-5 sm:px-8">
+        <div class="reveal text-center">
+          <p class="font-roman text-xs tracking-[0.26em] text-gold-dark">SELECT &amp; ORDER</p>
+          <h2 class="mt-3 font-mincho text-2xl font-normal tracking-[0.08em] text-ink sm:text-[2rem]">
+            毎日の定番を、ひとつ。
+          </h2>
+          <p class="mt-4 text-[13px] leading-[1.85] text-muted">
+            お好きなアイテムを選択して、ご購入内容を確認できます。<br class="sm:hidden">（仕様はサンプル表示です。決済は発生しません）
+          </p>
+        </div>
+
+        <div class="reveal mt-12 rounded-2xl border border-stone bg-pure p-5 sm:p-9">
+          <!-- 商品選択ラジオカードリスト -->
+          <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="購入する商品を選択">
+            <button type="button" role="radio" aria-checked="true" data-radio-id="hoop-s" data-selected="true"
+                    class="selector-card flex items-center justify-between gap-3 rounded-xl p-4 text-left">
+              <div class="flex items-center gap-3">
+                <span class="selector-dot shrink-0"></span>
+                <div>
+                  <span class="block text-[13px] font-medium text-ink">毎日のフープピアス 小（12mm）</span>
+                  <span class="mt-0.5 block text-[11px] text-taupe">外径12mm / 片耳約1.2g</span>
+                </div>
+              </div>
+              <span class="shrink-0 font-roman text-lg text-ink">3,480<span class="font-sans text-[10px] text-taupe">円</span></span>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-radio-id="pearl-pierce" data-selected="false"
+                    class="selector-card flex items-center justify-between gap-3 rounded-xl p-4 text-left">
+              <div class="flex items-center gap-3">
+                <span class="selector-dot shrink-0"></span>
+                <div>
+                  <span class="block text-[13px] font-medium text-ink">ひと粒淡水パールピアス</span>
+                  <span class="mt-0.5 block text-[11px] text-taupe">約6〜6.5mm / 片耳約0.9g</span>
+                </div>
+              </div>
+              <span class="shrink-0 font-roman text-lg text-ink">3,980<span class="font-sans text-[10px] text-taupe">円</span></span>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-radio-id="pearl-necklace" data-selected="false"
+                    class="selector-card flex items-center justify-between gap-3 rounded-xl p-4 text-left">
+              <div class="flex items-center gap-3">
+                <span class="selector-dot shrink-0"></span>
+                <div>
+                  <span class="block text-[13px] font-medium text-ink">小粒淡水パールネックレス</span>
+                  <span class="mt-0.5 block text-[11px] text-taupe">40cm+5cm / 約6.8g</span>
+                </div>
+              </div>
+              <span class="shrink-0 font-roman text-lg text-ink">5,980<span class="font-sans text-[10px] text-taupe">円</span></span>
+            </button>
+
+            <button type="button" role="radio" aria-checked="false" data-radio-id="daily-set" data-selected="false"
+                    class="selector-card flex items-center justify-between gap-3 rounded-xl p-4 text-left">
+              <div class="flex items-center gap-3">
+                <span class="selector-dot shrink-0"></span>
+                <div>
+                  <span class="block text-[13px] font-medium text-ink">ピアス＋ネックレス セット</span>
+                  <span class="mt-0.5 block text-[11px] text-gold-dark">単品合計より2,480円お得</span>
+                </div>
+              </div>
+              <span class="shrink-0 font-roman text-lg text-ink">6,980<span class="font-sans text-[10px] text-taupe">円</span></span>
+            </button>
+          </div>
+
+          <!-- 選択中サマリー＆最終購入ボタン -->
+          <div class="mt-7 flex flex-col items-center justify-between gap-6 border-t border-stone pt-7 sm:flex-row">
+            <div class="w-full text-center sm:w-auto sm:text-left">
+              <div class="flex items-center justify-center gap-2 text-[11px] text-muted sm:justify-start">
+                <span class="inline-block h-2 w-2 rounded-full bg-gold"></span>
+                <span>在庫あり・2〜3営業日以内に国内発送</span>
+              </div>
+              <p class="mt-2 font-mincho text-lg text-ink" id="summary-name">毎日のフープピアス 小（12mm）</p>
+              <p class="mt-1 text-ink">
+                <span class="font-roman text-3xl font-medium tracking-[0.04em]" id="summary-price">3,480</span>
+                <span class="ml-0.5 text-sm">円</span>
+                <span class="ml-1 text-xs text-taupe">（税込）</span>
+              </p>
+            </div>
+
+            <button type="button"
+                    id="final-buy-btn"
+                    class="btn-primary inline-flex w-full items-center justify-center rounded-full px-10 py-4 text-[13px] tracking-[0.14em] sm:w-auto sm:min-w-[260px]">
+              購入手続きへ進む
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer class="footer-safe-bottom border-t border-stone bg-pure pt-16">
+    <div class="mx-auto max-w-6xl px-5 text-center sm:px-8">
+      <a href="#top" class="font-roman text-3xl tracking-[0.14em] text-ink">hibi.</a>
+      <p class="mt-2 text-xs tracking-[0.14em] text-taupe">つけっぱなし、きちんと。</p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-xs tracking-[0.12em] text-muted">
+        <a href="#features" class="hover:text-ink">3つの約束</a>
+        <a href="#lineup" class="hover:text-ink">ラインナップ</a>
+        <a href="#materials" class="hover:text-ink">素材について</a>
+        <a href="#faq" class="hover:text-ink">よくある質問</a>
+      </div>
+
+      <div class="mt-12 border-t border-stone/70 pt-6">
+        <p class="text-xs tracking-[0.06em] text-muted">
+          自主制作サンプルページです
+        </p>
+        <p class="mt-1.5 text-[11px] tracking-[0.05em] text-taupe">
+          ※当ページ内のショップ名・商品・価格・仕様は架空のポートフォリオ用サンプルです。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- スマホ専用：画面下部固定購入バー -->
+  <div class="safe-bottom-bar fixed inset-x-0 bottom-0 z-40 border-t border-stone/90 bg-pure/95 px-4 pt-3 shadow-[0_-6px_20px_rgba(42,39,35,0.06)] backdrop-blur-md md:hidden"
+       role="region" aria-label="固定購入バー">
+    <div class="mx-auto flex max-w-lg items-center justify-between gap-3">
+      <div class="min-w-0 flex-1">
+        <p class="truncate text-[11px] text-muted" id="sticky-name">毎日のフープピアス 小（12mm）</p>
+        <p class="text-sm font-medium leading-tight text-ink">
+          <span class="font-roman text-lg" id="sticky-price">3,480</span>円<span class="ml-0.5 text-[10px] font-normal text-taupe">（税込）</span>
+        </p>
+      </div>
+      <button type="button"
+              id="sticky-buy-btn"
+              class="btn-primary shrink-0 rounded-full px-6 py-3 text-xs tracking-[0.14em]">
+        購入する
+      </button>
+    </div>
+  </div>
+
+  <!-- 注文確認ドロワー（alert / confirm不使用のモーダルUI） -->
+  <div id="drawer-backdrop"
+       class="drawer-backdrop fixed inset-0 z-50 bg-ink/35 backdrop-blur-[2px]"
+       aria-hidden="true"></div>
+
+  <aside id="order-drawer"
+         class="drawer-panel fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col rounded-t-3xl bg-pure shadow-2xl md:inset-y-0 md:left-auto md:right-0 md:max-h-none md:w-full md:max-w-md md:rounded-l-2xl md:rounded-tr-none"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         aria-labelledby="drawer-title">
+
+    <!-- ドロワーヘッダー -->
+    <div class="flex items-center justify-between border-b border-stone px-6 py-5">
+      <div>
+        <p class="font-roman text-[11px] tracking-[0.22em] text-gold-dark">ORDER PREVIEW</p>
+        <h2 id="drawer-title" class="mt-0.5 font-mincho text-lg tracking-[0.05em] text-ink">ご注文内容の確認</h2>
+      </div>
+      <button type="button"
+              id="drawer-close-btn"
+              aria-label="確認画面を閉じる"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-stone text-muted transition-colors hover:border-ink hover:text-ink">
+        <span class="relative block h-3.5 w-3.5">
+          <span class="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 rotate-45 bg-current"></span>
+          <span class="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 -rotate-45 bg-current"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- ドロワー本文 -->
+    <div class="flex-1 overflow-y-auto px-6 py-6">
+      <div id="drawer-cart-view">
+        <div class="flex items-start gap-4 rounded-2xl border border-stone bg-ivory/70 p-4">
+          <div class="art-stage flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-stone/60" id="drawer-thumb">
+            <!-- JSで選択商品のミニCSSアートを描画 -->
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-mincho text-[15px] leading-snug text-ink" id="drawer-item-name">毎日のフープピアス 小（12mm）</p>
+            <p class="mt-1 text-[11px] leading-relaxed text-taupe" id="drawer-item-spec">外径 12mm・幅 2mm / 片耳 約1.2g</p>
+            <p class="mt-2 font-roman text-lg text-ink">
+              <span id="drawer-item-unit-price">3,480</span><span class="font-sans text-[11px] text-taupe">円（税込）</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 数量調整 -->
+        <div class="mt-6 flex items-center justify-between border-b border-stone pb-5">
+          <span class="text-xs tracking-[0.08em] text-muted">数量</span>
+          <div class="inline-flex items-center rounded-full border border-stone bg-pure">
+            <button type="button" id="qty-minus" aria-label="数量を減らす"
+                    class="flex h-9 w-9 items-center justify-center text-muted hover:text-ink">−</button>
+            <span id="qty-value" class="w-8 text-center font-roman text-base text-ink">1</span>
+            <button type="button" id="qty-plus" aria-label="数量を増やす"
+                    class="flex h-9 w-9 items-center justify-center text-muted hover:text-ink">＋</button>
+          </div>
+        </div>
+
+        <!-- 小計 -->
+        <dl class="mt-5 space-y-2.5 text-[13px]">
+          <div class="flex justify-between text-muted">
+            <dt>小計（税込）</dt>
+            <dd id="drawer-subtotal">3,480円</dd>
+          </div>
+          <div class="flex justify-between text-muted">
+            <dt>発送目安</dt>
+            <dd>2〜3営業日以内に国内発送</dd>
+          </div>
+          <div class="flex justify-between border-t border-stone pt-3 text-base text-ink">
+            <dt class="font-mincho">合計（税込）</dt>
+            <dd class="font-roman text-2xl font-medium" id="drawer-total">3,480円</dd>
+          </div>
+        </dl>
+
+        <p class="mt-5 rounded-xl bg-cream/70 p-3.5 text-[11px] leading-[1.8] text-muted">
+          ※仕様はサンプル表示です。<br>
+          ※ピアスは衛生上の理由により、自己都合での返品・交換はできません（初期不良のみ対応）。<br>
+          ※本画面は自主制作サンプルの動作確認用であり、実際の注文・決済は行われません。
+        </p>
+      </div>
+
+      <!-- サンプル完了メッセージ表示 -->
+      <div id="drawer-complete-view" class="hidden py-10 text-center">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold/60 bg-ivory text-gold-dark">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="mt-5 font-mincho text-xl text-ink">サンプル確認が完了しました</h3>
+        <p class="mt-3 text-[13px] leading-[1.9] text-muted">
+          自主制作サンプルページのため、実際のご注文や決済処理は行われていません。<br>
+          ご覧いただきありがとうございます。
+        </p>
+      </div>
+    </div>
+
+    <!-- ドロワーフッター -->
+    <div class="safe-bottom-bar border-t border-stone bg-pure px-6 pt-4">
+      <button type="button"
+              id="drawer-confirm-btn"
+              class="btn-primary w-full rounded-full py-4 text-[13px] tracking-[0.14em]">
+        この内容で注文する（サンプル）
+      </button>
+      <button type="button"
+              id="drawer-back-btn"
+              class="btn-outline hidden w-full rounded-full py-3.5 text-[13px] tracking-[0.14em]">
+        ページへ戻る
+      </button>
+    </div>
+  </aside>
+
+  <!-- 控えめな通知トースト（選択フィードバック用） -->
+  <div id="toast"
+       role="status"
+       aria-live="polite"
+       class="pointer-events-none fixed left-1/2 top-20 z-50 -translate-x-1/2 -translate-y-2 rounded-full border border-stone bg-ink/90 px-5 py-2.5 text-xs tracking-[0.08em] text-pure opacity-0 shadow-lg transition-all duration-300">
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 商品データ定義（税込価格・仕様）
+      const PRODUCTS = {
+        'hoop-s': {
+          id: 'hoop-s',
+          name: '毎日のフープピアス 小（12mm）',
+          price: 3480,
+          spec: '外径 12mm・幅 2mm / 片耳 約1.2g',
+          thumbHtml: '<span class="gold-hoop-ring h-10 w-10" style="--ring-w:5px;"></span>'
+        },
+        'pearl-pierce': {
+          id: 'pearl-pierce',
+          name: 'ひと粒淡水パールピアス',
+          price: 3980,
+          spec: '珠 約6〜6.5mm / 片耳 約0.9g',
+          thumbHtml: '<div class="relative h-full w-full"><span class="pearl-orb absolute h-6 w-6" style="left:22%;top:42%;"></span><span class="pearl-orb absolute h-6 w-6" style="right:22%;top:28%;"></span></div>'
+        },
+        'pearl-necklace': {
+          id: 'pearl-necklace',
+          name: '小粒淡水パールネックレス',
+          price: 5980,
+          spec: '40cm＋調整5cm・珠 約3.5〜4mm / 約6.8g',
+          thumbHtml: '<div class="relative h-full w-full overflow-hidden"><span class="chain-arc" style="width:92%;height:82%;left:4%;top:-14%;"></span><span class="pearl-orb absolute h-2.5 w-2.5" style="left:32%;top:58%;"></span><span class="pearl-orb absolute h-3 w-3" style="left:44%;top:62%;"></span><span class="pearl-orb absolute h-2.5 w-2.5" style="left:58%;top:58%;"></span></div>'
+        },
+        'daily-set': {
+          id: 'daily-set',
+          name: 'ピアス＋ネックレス セット',
+          price: 6980,
+          spec: 'フープピアス 小 ＋ 小粒淡水パールネックレス',
+          thumbHtml: '<div class="relative flex h-full w-full flex-col items-center justify-center gap-1"><div class="flex gap-1.5"><span class="gold-hoop-ring h-5 w-5" style="--ring-w:3px;"></span><span class="gold-hoop-ring h-5 w-5" style="--ring-w:3px;"></span></div><div class="flex gap-1 mt-1"><span class="pearl-orb h-2 w-2"></span><span class="pearl-orb h-2.5 w-2.5"></span><span class="pearl-orb h-2 w-2"></span></div></div>'
+        }
+      };
+
+      const state = {
+        selectedId: 'hoop-s',
+        quantity: 1,
+        toastTimer: null,
+        lastFocusedEl: null
+      };
+
+      function formatYen(num) {
+        return Number(num).toLocaleString('ja-JP');
+      }
+
+      // トースト表示（alertを使わない優しいフィードバック）
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', '-translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        if (state.toastTimer) {
+          clearTimeout(state.toastTimer);
+        }
+        state.toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', '-translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      // 選択中の商品を画面全体（ラジオカード・サマリー・スマホ固定バー）へ反映
+      function updateSelectedProduct(productId, shouldNotify) {
+        const product = PRODUCTS[productId];
+        if (!product) return;
+        state.selectedId = productId;
+
+        document.querySelectorAll('[data-radio-id]').forEach((card) => {
+          const isMatch = card.getAttribute('data-radio-id') === productId;
+          card.setAttribute('data-selected', isMatch ? 'true' : 'false');
+          card.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+        });
+
+        const summaryName = document.getElementById('summary-name');
+        const summaryPrice = document.getElementById('summary-price');
+        const stickyName = document.getElementById('sticky-name');
+        const stickyPrice = document.getElementById('sticky-price');
+
+        if (summaryName) summaryName.textContent = product.name;
+        if (summaryPrice) summaryPrice.textContent = formatYen(product.price);
+        if (stickyName) stickyName.textContent = product.name;
+        if (stickyPrice) stickyPrice.textContent = formatYen(product.price);
+
+        if (shouldNotify) {
+          showToast('「' + product.name + '」を選択しました');
+        }
+      }
+
+      // ドロワー内の金額・表示更新
+      function renderDrawerContent() {
+        const product = PRODUCTS[state.selectedId] || PRODUCTS['hoop-s'];
+        const total = product.price * state.quantity;
+
+        const thumb = document.getElementById('drawer-thumb');
+        const nameEl = document.getElementById('drawer-item-name');
+        const specEl = document.getElementById('drawer-item-spec');
+        const unitEl = document.getElementById('drawer-item-unit-price');
+        const qtyEl = document.getElementById('qty-value');
+        const subtotalEl = document.getElementById('drawer-subtotal');
+        const totalEl = document.getElementById('drawer-total');
+
+        if (thumb) thumb.innerHTML = product.thumbHtml;
+        if (nameEl) nameEl.textContent = product.name;
+        if (specEl) specEl.textContent = product.spec;
+        if (unitEl) unitEl.textContent = formatYen(product.price);
+        if (qtyEl) qtyEl.textContent = String(state.quantity);
+        if (subtotalEl) subtotalEl.textContent = formatYen(total) + '円';
+        if (totalEl) totalEl.textContent = formatYen(total) + '円';
+      }
+
+      // ドロワー開く
+      function openDrawer(productId) {
+        if (productId && PRODUCTS[productId]) {
+          updateSelectedProduct(productId, false);
+        }
+        state.lastFocusedEl = document.activeElement;
+        state.quantity = 1;
+        renderDrawerContent();
+
+        const cartView = document.getElementById('drawer-cart-view');
+        const completeView = document.getElementById('drawer-complete-view');
+        const confirmBtn = document.getElementById('drawer-confirm-btn');
+        const backBtn = document.getElementById('drawer-back-btn');
+
+        if (cartView) cartView.classList.remove('hidden');
+        if (completeView) completeView.classList.add('hidden');
+        if (confirmBtn) confirmBtn.classList.remove('hidden');
+        if (backBtn) backBtn.classList.add('hidden');
+
+        const backdrop = document.getElementById('drawer-backdrop');
+        const drawer = document.getElementById('order-drawer');
+        if (backdrop) {
+          backdrop.classList.add('is-open');
+          backdrop.setAttribute('aria-hidden', 'false');
+        }
+        if (drawer) {
+          drawer.classList.add('is-open');
+          drawer.setAttribute('aria-hidden', 'false');
+        }
+        document.body.style.overflow = 'hidden';
+
+        const closeBtn = document.getElementById('drawer-close-btn');
+        if (closeBtn && typeof closeBtn.focus === 'function') {
+          setTimeout(() => closeBtn.focus({ preventScroll: true }), 50);
+        }
+      }
+
+      // ドロワー閉じる
+      function closeDrawer() {
+        const backdrop = document.getElementById('drawer-backdrop');
+        const drawer = document.getElementById('order-drawer');
+        if (backdrop) {
+          backdrop.classList.remove('is-open');
+          backdrop.setAttribute('aria-hidden', 'true');
+        }
+        if (drawer) {
+          drawer.classList.remove('is-open');
+          drawer.setAttribute('aria-hidden', 'true');
+        }
+        document.body.style.overflow = '';
+
+        if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+          state.lastFocusedEl.focus({ preventScroll: true });
+          state.lastFocusedEl = null;
+        }
+      }
+
+      // スクロール表示アニメーションの初期化（表示漏れ・見切れ防止のフォールバック付き）
+      function setupRevealAnimations() {
+        const revealEls = Array.from(document.querySelectorAll('.reveal'));
+        if (!revealEls.length) return;
+
+        // 動きを減らす設定の場合は即時表示
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        // 画面内・通過済みの要素を確実に表示する判定
+        function revealVisibleElements() {
+          const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+          revealEls.forEach((el) => {
+            if (el.classList.contains('is-visible')) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= vh * 1.05) {
+              el.classList.add('is-visible');
+            }
+          });
+        }
+
+        try {
+          // 既に表示域にある要素を先に可視化してからアニメーションクラスを有効化
+          revealVisibleElements();
+          document.documentElement.classList.add('js-reveal');
+
+          if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 800)) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                  }
+                });
+              },
+              {
+                threshold: 0.01,
+                rootMargin: '0px 0px 40px 0px'
+              }
+            );
+
+            revealEls.forEach((el) => {
+              if (!el.classList.contains('is-visible')) {
+                observer.observe(el);
+              }
+            });
+          }
+
+          // iframe内スクロールやリサイズ時の取りこぼしを防ぐ補助チェック
+          let ticking = false;
+          function onScrollOrResize() {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              revealVisibleElements();
+              ticking = false;
+            });
+          }
+
+          window.addEventListener('scroll', onScrollOrResize, { passive: true, capture: true });
+          window.addEventListener('resize', onScrollOrResize, { passive: true });
+        } catch (err) {
+          // 例外発生時は全要素を表示状態に戻す
+          document.documentElement.classList.remove('js-reveal');
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      // 初期化：イベント登録とアニメーション設定
+      function init() {
+        try {
+          updateSelectedProduct(state.selectedId, false);
+
+          // ヘッダー「購入する」ボタン → 購入エリアへスクロール
+          document.querySelectorAll('[data-scroll-purchase]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = document.getElementById('purchase');
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            });
+          });
+
+          // ヒーロー「この商品を購入する」ボタン → 注文ドロワーを開く
+          document.querySelectorAll('[data-open-drawer]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              openDrawer(btn.getAttribute('data-open-drawer'));
+            });
+          });
+
+          // ラインナップ各カードの選択ボタン → 反映して購入エリアへ移動
+          document.querySelectorAll('[data-select-product]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              updateSelectedProduct(btn.getAttribute('data-select-product'), true);
+              const target = document.getElementById('purchase');
+              if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            });
+          });
+
+          // 購入エリアのラジオカード選択とキーボード操作
+          const radioCards = Array.from(document.querySelectorAll('[data-radio-id]'));
+          radioCards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+              updateSelectedProduct(card.getAttribute('data-radio-id'), false);
+            });
+            card.addEventListener('keydown', (e) => {
+              let nextIndex = null;
+              if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                nextIndex = (index + 1) % radioCards.length;
+              } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                nextIndex = (index - 1 + radioCards.length) % radioCards.length;
+              }
+              if (nextIndex !== null) {
+                e.preventDefault();
+                const nextCard = radioCards[nextIndex];
+                nextCard.focus();
+                updateSelectedProduct(nextCard.getAttribute('data-radio-id'), false);
+              }
+            });
+          });
+
+          // 最終購入ボタン / スマホ下部固定バーの購入ボタン
+          const finalBuyBtn = document.getElementById('final-buy-btn');
+          const stickyBuyBtn = document.getElementById('sticky-buy-btn');
+          if (finalBuyBtn) {
+            finalBuyBtn.addEventListener('click', () => openDrawer(state.selectedId));
+          }
+          if (stickyBuyBtn) {
+            stickyBuyBtn.addEventListener('click', () => openDrawer(state.selectedId));
+          }
+
+          // ドロワー閉じる操作
+          const closeBtn = document.getElementById('drawer-close-btn');
+          const backdrop = document.getElementById('drawer-backdrop');
+          const backBtn = document.getElementById('drawer-back-btn');
+          if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+          if (backdrop) backdrop.addEventListener('click', closeDrawer);
+          if (backBtn) backBtn.addEventListener('click', closeDrawer);
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              const drawer = document.getElementById('order-drawer');
+              if (drawer && drawer.classList.contains('is-open')) {
+                closeDrawer();
+              }
+            }
+          });
+
+          // 数量増減
+          const qtyMinus = document.getElementById('qty-minus');
+          const qtyPlus = document.getElementById('qty-plus');
+          if (qtyMinus) {
+            qtyMinus.addEventListener('click', () => {
+              if (state.quantity > 1) {
+                state.quantity -= 1;
+                renderDrawerContent();
+              }
+            });
+          }
+          if (qtyPlus) {
+            qtyPlus.addEventListener('click', () => {
+              if (state.quantity < 10) {
+                state.quantity += 1;
+                renderDrawerContent();
+              }
+            });
+          }
+
+          // サンプル注文確定ボタン
+          const confirmBtn = document.getElementById('drawer-confirm-btn');
+          if (confirmBtn) {
+            confirmBtn.addEventListener('click', () => {
+              const cartView = document.getElementById('drawer-cart-view');
+              const completeView = document.getElementById('drawer-complete-view');
+              const drawerBackBtn = document.getElementById('drawer-back-btn');
+              if (cartView) cartView.classList.add('hidden');
+              if (completeView) completeView.classList.remove('hidden');
+              confirmBtn.classList.add('hidden');
+              if (drawerBackBtn) drawerBackBtn.classList.remove('hidden');
+            });
+          }
+
+          // FAQアコーディオン開閉
+          document.querySelectorAll('.faq-item').forEach((item) => {
+            const trigger = item.querySelector('.faq-trigger');
+            if (!trigger) return;
+            trigger.addEventListener('click', () => {
+              const isOpen = item.getAttribute('data-open') === 'true';
+              const nextState = !isOpen;
+              item.setAttribute('data-open', nextState ? 'true' : 'false');
+              trigger.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+            });
+          });
+
+          // スクロール表示アニメーション起動
+          setupRevealAnimations();
+        } catch (err) {
+          document.documentElement.classList.remove('js-reveal');
+          document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
