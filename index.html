@@ -488,6 +488,19 @@
       background-color: #B89B67;
     }
   </style>
+
+<style>
+/* subtle motion only: fade-up reveal, slow hero settle, thin gold rule */
+@media (prefers-reduced-motion: no-preference){
+  .js-reveal .reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.61,.36,1)}
+  .js-reveal .reveal.in{opacity:1;transform:none}
+  .js-reveal main section:first-of-type img{animation:heroSettle 2.4s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes heroSettle{from{transform:scale(1.035)}to{transform:scale(1)}}
+  .js-reveal main h2{position:relative}
+  .js-reveal main h2::after{content:"";display:block;width:44px;height:1px;margin:18px auto 0;background:#B89B67;transform:scaleX(0);transition:transform 1.1s ease .25s}
+  .js-reveal main h2.in::after{transform:scaleX(1)}
+}
+</style>
 </head>
 
 <body class="bg-pure text-ink antialiased selection:bg-cream selection:text-ink">
@@ -1758,5 +1771,22 @@
       }
     })();
   </script>
+
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-reveal');
+  var els=[];
+  document.querySelectorAll('main section').forEach(function(sec,si){
+    if(si===0) return; // hero stays as designed, only slow settle
+    var items=sec.querySelectorAll('h2,h3,p,img,li');
+    items.forEach(function(el,i){ el.classList.add('reveal'); el.style.transitionDelay=Math.min(i%6,5)*70+'ms'; els.push(el); });
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
